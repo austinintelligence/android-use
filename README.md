@@ -1,8 +1,8 @@
 <p align="center"><img src="images/logo.svg" width="88" alt="Android Use logo"></p>
 
 <h1 align="center">android-use</h1>
-<p align="center"><strong>Give your AI agent an Android phone. Keep your hands on the leash.</strong></p>
-<p align="center">Your agent opens apps, reads the screen, taps, types, and drives Chrome on a real phone or an emulator, in about two tool calls per task. You decide what it may touch.</p>
+<p align="center"><strong>Give an agent an Android phone.</strong></p>
+<p align="center">It reads the screen, taps a control and checks what changed. You choose which apps it can use on a real phone or emulator.</p>
 
 <p align="center">
   <a href="docs/guides/install.md"><strong>Install</strong></a> ·
