@@ -35,8 +35,11 @@ CURL
 printf '#!/bin/sh\necho "$*" >> "$FAKE_LOG"\n[ "$1" = auth ] && exit "${FAKE_GH_AUTH:-0}"\nexit "${FAKE_GH_EXIT:-0}"\n' > "$W/gh/gh"
 chmod +x "$W/tools/curl" "$W/gh/gh"
 # A PATH holding only what install.sh needs, so a real gh or cosign on this machine cannot leak in.
+# System directories come first so a wrapper earlier on the caller's PATH (one that may need the
+# caller's environment, which env -i drops) is not linked in place of the real tool.
+SYS_PATH="$(getconf PATH 2>/dev/null || echo /usr/bin:/bin):$PATH"
 for t in gzip sh awk grep tar mktemp uname sha256sum shasum mv rm chmod mkdir cat cp dirname printf; do
-  p=$(command -v "$t" 2>/dev/null) && [ -x "$p" ] && ln -sf "$p" "$W/tools/$t"
+  p=$(PATH="$SYS_PATH" command -v "$t" 2>/dev/null) && [ -x "$p" ] && ln -sf "$p" "$W/tools/$t"
 done
 
 run() { # run NAME EXTRA_PATH [VAR=value ...]; sets OUT and RC, with a previous au already installed

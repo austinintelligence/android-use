@@ -101,7 +101,7 @@ fn artifact_sizes(root: &Path) -> Result<(), String> {
 fn binary_size(root: &Path) -> Result<(), String> {
     let binary = file_bytes(&root.join("target/dist").join(if cfg!(windows) { "au.exe" } else { "au" }))?;
     let max_binary = if cfg!(target_os = "linux") {
-        1_450_000
+        1_455_000
     } else if cfg!(windows) {
         1_200_000
     } else {

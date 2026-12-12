@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Security
+
+- `serde_json` 1.0.157 fixes RUSTSEC-2026-0649, RUSTSEC-2026-0650 (stack overflow on untrusted input) and RUSTSEC-2026-0659. `serde` moves off the yanked 1.0.229 release.
+- The new `serde_json` adds the `foldhash` crate, so the Linux host binary size limit rises to 1,455,000 bytes from 1,450,000 (the binary is 1,450,672 bytes).
+
 ## 1.4.0 — 2026-10-25
 
 **Highlights.** An agent can now keep what worked, be held back by a person's rules, and be watched and stopped from the computer or the phone. Commands, tools and flags from 1.3 are unchanged; everything new is additive and off until used. Design and test plan: [docs/design/1.4.md](docs/design/1.4.md).
