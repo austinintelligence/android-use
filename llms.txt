@@ -8,7 +8,12 @@
 - MCP client configs: docs/agents/clients.md
 - Recovery: docs/agents/install.md
 - Command contract: docs/reference/agent-protocol.md
+- Every command form: skills/android-use/references/protocol.md
+- Control (policy, secrets, approvals, traces, routines): docs/guides/control.md
+- App tests without a model (au test): docs/guides/app-testing.md
 - CLI (au read / au act for shell agents): docs/reference/cli.md
+- Environment, files, error codes: docs/reference/environment.md
+- Troubleshooting: docs/guides/troubleshooting.md
 - Emulators: docs/guides/emulators.md
 - Architecture: docs/concepts/architecture.md
 - Security: SECURITY.md

@@ -19,9 +19,30 @@ Point `ANDROID_HOME` (or `ANDROID_SDK_ROOT`) at the SDK and `JAVA_HOME` at the J
 
 ```console
 cargo build --locked --release --bin au
+cargo build --locked --profile dist -p au   # target/dist/au: the size-gated build the benchmarks default to
 cargo xtask android          # debug helper APK and the aubench fixture
 cargo xtask package          # release archive layout in dist/ (embeds the helper)
 ```
+
+A plain `cargo build` gives a debug `au` with no helper inside. It runs everything that needs no device (`target/debug/au read help`, `au install --dry-run`, `au serve --mcp`), and installs a helper you built when you pass its path: `au setup PATH_TO_APK`.
+
+## `cargo xtask` commands
+
+`cargo xtask` is an alias for `cargo run --locked -p tools --` (`.cargo/config.toml`).
+
+| Command | Does |
+| --- | --- |
+| `check` | The quick loop: format, clippy, workflow policy, version agreement, and the source gates (no `unsafe`, shell, or `uiautomator` in product code; files under 900 lines; line budgets). |
+| `test` | Rust tests and the helper's JVM unit tests. |
+| `verify` | Every gate CI runs: version agreement, format, clippy, tests, `npm test` and lint, helper tests and release build, workflow policy, docs, the `dist` build, artifact sizes, source budgets. |
+| `docs [--write]` | Check the docs gates (links, token budgets, required files); `--write` regenerates `skills/android-use/references/protocol.md` from `computer/src/spec.rs`. |
+| `version` | Check that every version string, pin, and platform list agrees with `VERSION`. |
+| `workflow-policy` | Check `.github/workflows/` against the rules below. |
+| `size`, `binary-size` | Source line budgets; the `dist` binary against its platform's limit. |
+| `android`, `package` | Build the debug helper and fixture; build the release layout in `dist/`. |
+| `golden-capture NAME --reviewed` | Record the connected device's screen as a test fixture. |
+| `benchmark-live`, `bench-model`, `emulator-e2e` | Live checks on a device or emulator ([testing](testing.md)). |
+| `release-notes`, `release-manifest DIR` | Used by the release workflow ([releasing](release.md)). |
 
 ## Workflows
 

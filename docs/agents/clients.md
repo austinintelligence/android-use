@@ -16,9 +16,22 @@ au uninstall cursor --force  # also remove an android-use entry au did not write
 
 - Only the `android-use` entry changes. Other entries, key order, and indentation are kept, and the previous file is saved as `<file>.au-backup`.
 - An `android-use` entry that `au` did not write is left alone unless you pass `--force`.
-- Claude Code and Codex are configured through their own `mcp add` command (their files are rewritten by the running app), and get the skill in `~/.claude/skills` or `~/.codex/skills`.
+- Claude Code and Codex are configured through their own `mcp add` command (their files are rewritten by the running app), and get the skill in `~/.claude/skills/android-use` or `~/.codex/skills/android-use`. A skill folder of that name that `au` did not create is kept as it is.
 - A config file with comments or trailing commas (VS Code and OpenCode allow them) is not edited; `au install` prints the snippet to paste instead.
 - Desktop apps (Cursor, VS Code, Claude Desktop) do not inherit your shell's PATH, so they get the absolute path of `au` as found on PATH. Terminal agents get plain `au`.
+- With no agent named, `au install` covers each agent whose command is on PATH or whose settings folder exists. Several names can be given at once: `au install cursor gemini`.
+
+| Agent | `au install` name | What it changes |
+| --- | --- | --- |
+| Claude Code | `claude` | Runs `claude mcp add --scope user` (edits `~/.claude.json` itself when `claude` is not on PATH); installs the skill |
+| Codex | `codex` | Runs `codex mcp add` (edits `~/.codex/config.toml` itself when `codex` is not on PATH); installs the skill |
+| Cursor | `cursor` | `~/.cursor/mcp.json` |
+| Gemini CLI | `gemini` | `~/.gemini/settings.json` |
+| VS Code | `vscode` | The user-level `mcp.json` in VS Code's `Code/User` settings folder |
+| Claude Desktop | `claude-desktop` | `claude_desktop_config.json` in Claude's application-data folder |
+| OpenCode | `opencode` | `~/.config/opencode/opencode.json` (under `XDG_CONFIG_HOME` when set) |
+
+Restart or reload the agent afterwards so it picks up the new server.
 
 Run `au setup` once first (see the [install guide](../guides/install.md)). The manual forms follow; replace `au` with an absolute path if the client cannot find it.
 
@@ -52,12 +65,28 @@ Cursor reads `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project); Claude D
 { "mcpServers": { "android-use": { "command": "au", "args": ["serve", "--mcp"] } } }
 ```
 
+## Gemini CLI
+
+Add to `~/.gemini/settings.json`:
+
+```json
+{ "mcpServers": { "android-use": { "command": "au", "args": ["serve", "--mcp"] } } }
+```
+
 ## VS Code
 
-Add to `.vscode/mcp.json`:
+Add to `.vscode/mcp.json` in a workspace (`au install vscode` writes the user-level `mcp.json` instead, so the server is available in every workspace):
 
 ```json
 { "servers": { "android-use": { "type": "stdio", "command": "au", "args": ["serve", "--mcp"] } } }
+```
+
+## OpenCode
+
+Add to `~/.config/opencode/opencode.json`:
+
+```json
+{ "mcp": { "android-use": { "type": "local", "command": ["au", "serve", "--mcp"], "enabled": true } } }
 ```
 
 ## Any other MCP client

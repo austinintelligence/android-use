@@ -4,7 +4,7 @@
 
 ## See the screen
 
-`screen` lists what is visible, one row per line, with controls marked and their state shown (`sw Wi-Fi=on`, `edit Email="x"`). `screen full` adds descriptive subtitles. Controls with no label get a number (`e7`), and a screen with little text comes with an image that carries the same numbers on boxes. After an action, the result is the new screen or only what changed. [Reading a screen](agent-protocol.md#reading-a-screen) has the format.
+`screen` lists what is visible, one row per line, with controls marked and their state shown (`sw Wi-Fi=on`, `edit Email="x"`). `screen full` adds descriptive subtitles. Controls with no label get a number (`e7`), and a screen with little text comes with an image that carries the same numbers on boxes. A run of six or more look-alike plain rows is folded to its first two and last with a `… +N more like` line between; `screen full` lists them all. One line above the rows notes an open dialog or popup, the keyboard, or one of Android's own permission prompts. After an action, the result is the new screen or only what changed. [Reading a screen](agent-protocol.md#reading-a-screen) has the format.
 
 ## Act on Android
 
@@ -14,7 +14,7 @@ Each plan names the UI it was built from; if the screen changed first, nothing r
 
 ## Control what an agent may do
 
-`policy.toml`, secrets, approvals on the phone, pause and stop, traces, notification waits and file transfer are described in [control](../guides/control.md). They only restrict or repeat what the commands above can already do.
+`policy.toml`, secrets, approvals on the phone, pause and stop, traces, routines, notification waits and file transfer are described in [control](../guides/control.md). They only restrict or repeat what the commands above can already do. The same commands run without a model as tests: [testing apps](../guides/app-testing.md).
 
 ## Use Chrome
 
@@ -25,14 +25,15 @@ List and select tabs; read a page's title, text, and interactive elements; open 
 - Notifications: list by title and text, newest first, and open, dismiss, or invoke one by its title (`run notification action "ACTION" on "TITLE"` when it has several actions), after you enable notification access.
 - Location: a one-shot read, when the helper has permission.
 - Camera: rear or front still, after Android permission.
-- Captures stay on the phone for 24 hours, then expire.
-- Microphone: bounded mono WAV, after Android permission.
+- Microphone: bounded mono WAV of up to 30 seconds, after Android permission.
 - Screen recording: a bounded MP4 of up to 30 seconds, after you grant Android's screen-capture prompt for that process. On Android 14 and later each grant covers one recording; `screen_record` reads false again until you allow screen recording in the Android-Use app.
 - Images: crop PNG captures and compare two screens through bounded hashes and sampled differences.
+- Captures stay on the phone for 24 hours at most; copies fetched to the computer are kept in its private artifact folder for 7 days.
+- `capture.allow = false` in `policy.toml` turns all of the capture commands off.
 
-## Tools and 2.0 only
+## Window tree (not an agent command)
 
-The helper reports status capability bit 3 (value 8) when it can dump every window with the `tree` op: each window's type, layer, display, bounds, title, and package, and its node tree (class, text, description, view id, bounds, flags). Password text is never sent, and a reply is capped at 2,048 nodes and 900 KB, with a `truncated` flag and counts when cut short. `screen` uses each window's header, when the helper has this bit, to note an open dialog, the keyboard, and Android's own permission prompts, and `type secret` uses the node flags to confirm a password field; neither sends the node tree to the agent.
+This is helper-protocol detail for people building on Android Use; no `android_read` command returns it. The helper reports status capability bit 3 (value 8) when it can dump every window with the `tree` op: each window's type, layer, display, bounds, title, and package, and its node tree (class, text, description, view id, bounds, flags). Password text is never sent, and a reply is capped at 2,048 nodes and 900 KB, with a `truncated` flag and counts when cut short. `screen` uses each window's header, when the helper has this bit, to note an open dialog, the keyboard, and Android's own permission prompts, and `type secret` uses the node flags to confirm a password field; neither sends the node tree to the agent.
 
 ## Targets
 

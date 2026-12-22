@@ -56,4 +56,17 @@ Camera, microphone, notifications, location, and screen recording are optional; 
 
 ## Update and remove
 
-`au update` refreshes the helper after you upgrade `au`. `au uninstall` removes the helper from the device and Android Use's local state. Run `au uninstall --dry-run` first to see what would go; nothing is changed. Stop any running `au serve` before uninstalling, because uninstall refuses while it holds the state.
+`au update` refreshes the helper after you upgrade `au`; a newer `au` also upgrades an older helper by itself when it connects.
+
+`au uninstall` removes the helper from the device and that device's local state: its enrollment, journal, and artifacts. Run `au uninstall --dry-run` first to see what would go; nothing is changed. Stop any running `au serve` before uninstalling, because uninstall refuses while it holds the state.
+
+It leaves the rest in place, so remove what you no longer want:
+
+| Left behind | Remove with |
+| --- | --- |
+| The `android-use` entry in each agent's configuration | `au uninstall AGENT` (for example `au uninstall cursor`) |
+| Stored secrets | `au secret remove NAME` for each name in `au secret list` |
+| `policy.toml`, routines, and traces | Delete them from the state folder ([files](../reference/environment.md#files)) |
+| Emulators | `au emulator destroy NAME --yes` |
+| USB debugging trust for this computer | Android's Developer options: revoke USB debugging authorizations (the wording varies by maker) |
+| `au` itself | `npm uninstall -g android-use`, `brew uninstall android-use`, or delete the `au` file the script installed |

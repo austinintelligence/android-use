@@ -12,18 +12,24 @@
 ## Use it
 
 - [Workflows](guides/workflows.md): look once, act and verify, recover.
-- [Control: policy, secrets, approvals, traces](guides/control.md)
-- [Testing apps with `au test`](guides/app-testing.md)
-- [Troubleshooting](guides/troubleshooting.md)
-- [Production guidance](guides/production.md)
+- [Control](guides/control.md): `policy.toml`, approvals on the phone, secrets, pause and stop, traces, routines.
+- [Testing apps with `au test`](guides/app-testing.md): the command grammar as a test language, with JUnit output.
+- [Troubleshooting](guides/troubleshooting.md): by symptom and by the result code the agent reports.
+- [Production guidance](guides/production.md): unattended and shared setups.
 
 ## Reference
 
-- [CLI](reference/cli.md) · [Agent protocol](reference/agent-protocol.md) · [Environment](reference/environment.md) · [Capabilities](reference/capabilities.md)
+- [CLI](reference/cli.md): every `au` command and flag.
+- [Agent protocol](reference/agent-protocol.md): the two tools, how to read a screen, and what each result means.
+- [Command list](../skills/android-use/references/protocol.md): every command form, generated from the parser's table (`au read help` prints the same, plus routines, secrets, and approvals).
+- [Environment, files, and results](reference/environment.md): variables, what is stored where, output shape, and error codes.
+- [Capabilities](reference/capabilities.md): what an agent can and cannot do.
 
 ## Concepts
 
-- [Architecture](concepts/architecture.md) · [Security model](concepts/security-model.md) · [Token budget](concepts/token-budget.md)
+- [Architecture](concepts/architecture.md): the two halves, one action end to end, and the module map.
+- [Security model](concepts/security-model.md): who is trusted with what, and what is not protected.
+- [Token budget](concepts/token-budget.md): what Android Use costs an agent and how that is held down.
 - [SECURITY.md](../SECURITY.md): supported versions and how to report a vulnerability.
 
 ## Contribute
